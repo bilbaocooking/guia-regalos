@@ -7,12 +7,12 @@
 <meta name="claude:search" content="Guía de regalos de Navidad con aspecto de cuaderno de espiral sobre fondo de cuadros vino. Cada regalo es una tarjeta numerada con foto, categoría, frase corta, botón para ver el regalo y sello de hecho en España. Se filtra por categoría y por hecho en España, y termina con un servicio para que te elijan el regalo. Lista de regalos, gift guide, wishlist.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;800&family=Playfair+Display:ital,wght@1,400;1,500&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;800&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: cálida, cercana, editorial; una amiga que te pasa su lista.
    IDEA: su cuaderno de espiral de Navidad, sobre una manta de cuadros vino.
    PICTURE: la hoja crema de puntos con tarjetas etiquetadas "nº" y sellos.
-   COLOUR and TYPE: vino, chocolate, crema, dorado; Poppins 800, Playfair cursiva, Caveat.
+   COLOUR and TYPE: vino, chocolate, crema, dorado; Poppins 800, Playfair recta, Caveat solo en frases cortas y grandes.
    LAYOUT: una columna en móvil, dos en pantallas anchas; filtros arriba, Oihana al final. */
 :root{color-scheme:light;--vino:#5a1a2a;--vino2:#3f0f1c;--choco:#3b2620;--crema:#fbf7ef;--papel:#fffdf8;--oro:#b8924a;--rosa:#e8cfc9;--ink:#3b2620}
 *{box-sizing:border-box;min-width:0}
@@ -79,7 +79,7 @@ h1{font-weight:800;color:#fbf3e6;font-size:clamp(32px,8vw,52px);line-height:1.05
 .toggle span::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
 .toggle input:checked+span{background:var(--vino)}
 .toggle input:checked+span::after{transform:translateX(18px)}
-.count{font-family:Caveat,cursive;font-size:21px;color:#8a6a5e;margin:0}
+.count{font-size:14px;color:#7a5d53;margin:0}
 </style>
 <nav class="filters" aria-label="Filtrar regalos">
 <div class="chips" id="chips"></div>
@@ -90,7 +90,7 @@ h1{font-weight:800;color:#fbf3e6;font-size:clamp(32px,8vw,52px);line-height:1.05
 <style>
 .cat{margin-top:34px}
 .cat h2{font-weight:800;color:var(--choco);font-size:clamp(24px,5.4vw,32px);line-height:1.1;margin:0 0 4px;text-wrap:balance}
-.cat .sub{font-family:"Playfair Display",Georgia,serif;font-style:italic;color:var(--vino);font-size:17px;margin:0 0 22px}
+.cat .sub{font-family:"Playfair Display",Georgia,serif;font-weight:500;color:var(--vino);font-size:18px;margin:0 0 22px}
 .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
 @media(min-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .card{position:relative;background:var(--papel);border-radius:14px;box-shadow:0 10px 24px rgba(59,38,32,.12),0 1px 2px rgba(59,38,32,.08);padding:20px 18px;display:grid;grid-template-columns:118px minmax(0,1fr);gap:16px;align-items:center}
@@ -98,7 +98,7 @@ h1{font-weight:800;color:#fbf3e6;font-size:clamp(32px,8vw,52px);line-height:1.05
 .pic img{max-width:100%;max-height:100%;object-fit:contain;mix-blend-mode:multiply}
 .kicker{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--oro);margin:0 0 4px;line-height:1.3}
 .card h3{font-weight:600;font-size:19px;line-height:1.2;color:var(--choco);margin:0 0 6px}
-.phrase{font-family:"Playfair Display",Georgia,serif;font-style:italic;color:var(--vino);font-size:16px;line-height:1.35;margin:0 0 14px}
+.phrase{font-family:"Playfair Display",Georgia,serif;font-weight:500;color:var(--vino);font-size:17px;line-height:1.35;margin:0 0 14px}
 .btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:10px 18px;border-radius:999px;background:var(--vino);color:var(--crema);font:600 14px Poppins,sans-serif;text-decoration:none;white-space:nowrap}
 .btn:hover{background:var(--vino2)}
 .btn.soon{background:transparent;color:#8a6a5e;border:1.5px dashed #c9b6a6;cursor:default}
