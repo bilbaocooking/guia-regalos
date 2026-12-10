@@ -152,7 +152,8 @@ h1{font-weight:800;color:#F8EFEA;font-size:clamp(32px,8vw,52px);line-height:1.05
 {
 const CATS=[
  {id:"lectoras",chip:"Para lectoras",title:"Para quien no suelta un libro",sub:"Esto es lo que yo regalaría a quien le encanta leer"},
- {id:"desconectar",chip:"Para desconectar",title:"Para quien necesita un respiro",sub:"Regalos para parar un rato, sin pantallas"}
+ {id:"desconectar",chip:"Para desconectar",title:"Para quien necesita un respiro",sub:"Regalos para parar un rato, sin pantallas"},
+ {id:"bebe",chip:"Para bebés",title:"Para el bebé que acaba de llegar",sub:"Regalos útiles de verdad para sus primeros 6 meses"}
 ];
 const GIFTS=[
  {cat:"lectoras",img:"g1.webp",kicker:"Para llevarlo a todas partes",name:"La funda que también es bolso",phrase:"Nadie sabrá que lleva un libro dentro.",url:"https://www.covers4books.com",code:"OIHANA10",codeNote:"10 % de descuento",spain:true},
@@ -160,7 +161,11 @@ const GIFTS=[
  {cat:"lectoras",img:"g3.jpg",kicker:"El regalo más especial",name:"Todo el libro en una sola página",phrase:"Una historia entera, colgada en casa.",url:"https://minimae.com/collections/libros-completos-en-una-sola-pagina",spain:true},
  {cat:"lectoras",img:"g4.jpg",kicker:"Para su mesilla",name:"Un reloj que habla en libros",phrase:"Una frase de un libro para cada minuto.",url:"https://link.amazon/B0hcyJqjQ",spain:false},
  {cat:"lectoras",img:"g5.jpg",kicker:"Para las que prestan libros",name:"Un sello con su nombre",phrase:"Para que sus libros siempre vuelvan a casa.",url:"https://link.amazon/B04FKrIxd",spain:false},
- {cat:"desconectar",img:"g6.webp",kicker:"Para las tardes de manta",name:"Un libro de colorear navideño",phrase:"20 postales para viajar por el mundo sin salir del sofá.",url:"https://link.amazon/B0jbaXyF3",spain:false}
+ {cat:"desconectar",img:"g6.webp",kicker:"Para las tardes de manta",name:"Un libro de colorear navideño",phrase:"20 postales para viajar por el mundo sin salir del sofá.",url:"https://link.amazon/B0jbaXyF3",spain:false},
+ {cat:"bebe",img:"b1.webp",kicker:"Para estimularle desde el primer día",name:"Tarjetas en blanco y negro",phrase:"Lo primero que distingue un bebé son los contrastes.",url:"https://link.amazon/B00KoFSXq",spain:false},
+ {cat:"bebe",img:"b2.webp",kicker:"Para dormir tranquilos",name:"Un saquito para dormir",phrase:"Abrigado toda la noche, sin mantas que se muevan.",url:"https://link.amazon/B0acYHMVZ",spain:false},
+ {cat:"bebe",img:"b4.webp",kicker:"Para salir de casa con todo",name:"Una bolsa de viaje bonita",phrase:"Pañales, muda y biberón en un solo sitio.",url:"",spain:false},
+ {cat:"bebe",img:"b3.webp",kicker:"El regalo que nadie hace",name:"Pañales",phrase:"Poco glamuroso, pero es lo que más se agradece.",url:"https://link.amazon/B05kYnJUq",spain:false}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const chips=document.getElementById("chips"),list=document.getElementById("list"),spain=document.getElementById("spain"),count=document.getElementById("count");
