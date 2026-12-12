@@ -127,8 +127,9 @@ h1{font-weight:800;color:#F8EFEA;font-size:clamp(32px,8vw,52px);line-height:1.05
 <style>
 .me{margin-top:56px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:center;background:var(--papel);border-radius:18px;box-shadow:0 10px 24px rgba(59,38,32,.12);padding:28px 22px 30px;position:relative}
 @media(min-width:700px){.me{grid-template-columns:240px minmax(0,1fr);padding:32px 36px}}
-.photo{width:200px;height:250px;margin:0 auto;border-radius:48% 48% 14px 14px;overflow:hidden;border:6px solid #fff;box-shadow:0 0 0 3px var(--azul),0 10px 22px rgba(62,31,30,.2);transform:rotate(-3deg)}
-.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.photo{position:relative;width:210px;height:200px;margin:84px auto 0;transform:rotate(-3deg)}
+.photo::before{content:"";position:absolute;inset:0;border-radius:48% 48% 14px 14px;background:var(--azul);border:6px solid #fff;box-shadow:0 0 0 3px var(--azul),0 10px 22px rgba(62,31,30,.2)}
+.photo img{position:absolute;left:6px;right:6px;bottom:6px;width:calc(100% - 12px);height:auto;clip-path:inset(-60% 0 0 0 round 0 0 9px 9px);filter:drop-shadow(0 4px 6px rgba(62,31,30,.18))}
 .me{overflow:hidden}.me::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background-color:#fff;background-image:linear-gradient(90deg,rgba(174,195,216,.55) 50%,transparent 50%),linear-gradient(0deg,rgba(174,195,216,.55) 50%,transparent 50%);background-size:14px 14px}
 .me h2{font-weight:800;color:var(--choco);font-size:clamp(26px,6vw,36px);line-height:1.08;margin:0;text-wrap:balance}
 .me .hand{font-size:clamp(30px,7vw,40px);line-height:1;margin:6px 0 10px;display:block}
@@ -138,10 +139,10 @@ h1{font-weight:800;color:#F8EFEA;font-size:clamp(32px,8vw,52px);line-height:1.05
 @media(max-width:699px){.me{text-align:center}.me p{margin-inline:auto}}
 </style>
 <section class="me" aria-labelledby="me-t">
-<div class="photo"><img src="yo.jpg" alt="Oihana haciéndose un selfie con el móvil" width="245" height="385"></div>
+<div class="photo"><img src="yo.webp" alt="Oihana haciéndose un selfie con el móvil" width="440" height="603"></div>
 <div>
 <h2 id="me-t">¿Sigues sin saber qué regalar?</h2>
-<span class="hand">Te lo elijo yo</span>
+<span class="hand">Yo te ayudo</span>
 <p>Si no encuentras el regalo que buscas o quieres algo muy personalizado, mándame un mensaje por Instagram. Cuéntame cómo es esa persona y te ayudo a elegir.</p>
 <a class="btn" id="cta" href="https://ig.me/m/oihana.bilbao" rel="noopener">Escríbeme por Instagram →</a>
 <p class="small">O búscame en Instagram como <a class="ig" href="https://www.instagram.com/oihana.bilbao/">@oihana.bilbao</a>.</p>
