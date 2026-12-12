@@ -92,6 +92,7 @@ h1{font-weight:800;color:#F8EFEA;font-size:clamp(32px,8vw,52px);line-height:1.05
 <nav class="filters" aria-label="Filtrar regalos">
 <div class="fsel">
 <label class="sel"><span>Para quién</span><select data-f="e" id="f-e"></select></label>
+<label class="sel"><span>Afición</span><select data-f="a" id="f-a"></select></label>
 </div>
 <div class="fend"><label class="toggle"><input type="checkbox" id="spain"><span aria-hidden="true"></span>Solo hechos en España</label><button type="button" class="clear" id="clear" hidden>Quitar filtros</button></div>
 <p class="count" id="count" aria-live="polite"></p>
@@ -167,7 +168,7 @@ const SECTIONS=[
  {id:"bebe",title:"Para el bebé que acaba de llegar",sub:"Regalos útiles de verdad para su primer año"},
  {id:"ninos",title:"Para los peques de la casa",sub:"Juguetes y libros para jugar juntos"}
 ];
-const FILTERS={e:[["bebe","Bebé"],["ninos","Niños"],["mujer","Mujer"],["hombre","Hombre"]]};
+const FILTERS={e:[["bebe","Bebé"],["ninos","Niño-niña"],["mujer","Mujer"],["hombre","Hombre"]],a:[["lectura","Lectoras"]]};
 const GIFTS=[
  {e:["mujer"],o:["cumple"],a:["lectura"],img:"g1.webp",kicker:"Para llevarlo a todas partes",name:"La funda que también es bolso",phrase:"Nadie sabrá que lleva un libro dentro.",url:"https://www.covers4books.com",code:"OIHANA10",codeNote:"10 % de descuento",spain:true},
  {e:["mujer","hombre"],o:["cumple"],a:["lectura","tecnologia"],img:"g2.jpg",kicker:"Para la que lee en digital",name:"Soporte con pasapáginas",phrase:"Leer bajo la manta, sin pasar frío.",url:"https://link.amazon/B08IyZKmG",spain:false},
@@ -183,14 +184,14 @@ const GIFTS=[
  {e:["ninos"],o:["cumple"],a:[],img:"n1.webp",kicker:"A partir de 3 años",name:"Una silla de paseo para sus muñecos",phrase:"Para que pasee a su muñeco como tú le paseas a él.",url:"https://link.amazon/B077DsZSC",spain:false},
  {e:["ninos"],o:["cumple"],a:["manualidades"],img:"n2.webp",kicker:"De 3 a 7 años",name:"Una mesa de dibujo con proyector",phrase:"Proyecta el dibujo y solo tienen que repasarlo. Hay dos modelos.",url:"https://link.amazon/B0dlPvfdp",links:[{t:"Unicornio",u:"https://link.amazon/B0dlPvfdp"},{t:"Dinosaurio",u:"https://link.amazon/B0bIKsk08"}],spain:false},
  {e:["ninos"],o:["cumple"],a:["airelibre"],img:"n3.webp",kicker:"Desde 2 años",name:"Un juego para salir a explorar",phrase:"Cartas para buscar hojas, caracoles y piedras en el parque.",url:"",spain:false},
- {e:["ninos"],o:["cumple"],a:["lectura"],img:"n4.webp",kicker:"Desde 3 años",name:"Libros de busca y encuentra",phrase:"Para mirarlos juntos y encontrar cada detalle.",url:"https://link.amazon/B06lRxdOp",links:[{t:"Vehículos (3+)",u:"https://link.amazon/B06lRxdOp"},{t:"Bluey (4+)",u:"https://link.amazon/B025f87cs"}],spain:false},
+ {e:["ninos"],o:["cumple"],a:[],img:"n4.webp",kicker:"Desde 3 años",name:"Libros de busca y encuentra",phrase:"Para mirarlos juntos y encontrar cada detalle.",url:"https://link.amazon/B06lRxdOp",links:[{t:"Vehículos (3+)",u:"https://link.amazon/B06lRxdOp"},{t:"Bluey (4+)",u:"https://link.amazon/B025f87cs"}],spain:false},
  {e:["mujer","hombre"],o:["amigo"],a:["tecnologia"],img:"a1.webp",kicker:"Para quien lleva los cascos a todas partes",name:"Una funda divertida para los AirPods",phrase:"Pequeña, útil y siempre saca una sonrisa.",url:"https://link.amazon/B0dt9yGEh",spain:false},
  {e:["bebe"],o:["nacimiento"],a:[],img:"b3.webp",kicker:"El regalo que nadie hace",name:"Pañales",phrase:"Poco glamuroso, pero es lo que más se agradece.",url:"https://link.amazon/B05kYnJUq",spain:false},
  {e:["bebe"],o:[],a:[],img:"b5.webp",kicker:"Para su primera Navidad",name:"Una sesión de fotos navideña",phrase:"Su primera Navidad, guardada para siempre.",url:"",spain:false}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const list=document.getElementById("list"),spain=document.getElementById("spain"),count=document.getElementById("count"),clear=document.getElementById("clear");
-const sel={e:""};
+const sel={e:"",a:""};
 try{const v=JSON.parse(localStorage.getItem("guia-filtros")||"{}");for(const k in sel)if(FILTERS[k].some(f=>f[0]===v[k]))sel[k]=v[k];}catch(e){}
 function drawChips(){for(const k in FILTERS){const el=document.getElementById("f-"+k);el.innerHTML=[["","Todos"],...FILTERS[k]].map(([id,t])=>`<option value="${esc(id)}"${sel[k]===id?" selected":""}>${esc(t)}</option>`).join("");el.classList.toggle("on",!!sel[k]);}}
 function card(g,n){
@@ -201,7 +202,7 @@ function card(g,n){
  ${g.spain?'<span class="seal">Hecho en España</span>':''}</article>`;
 }
 function draw(){
- const ok=g=>(!sel.e||g.e.includes(sel.e))&&(!spain.checked||g.spain);
+ const ok=g=>(!sel.e||g.e.includes(sel.e))&&(!sel.a||g.a.includes(sel.a))&&(!spain.checked||g.spain);
  const used=new Set();let total=0;
  const html=SECTIONS.filter(c=>!sel.e||c.id===sel.e).map(c=>{
   const shown=GIFTS.filter(g=>!used.has(g)&&g.e.includes(c.id)&&ok(g));
@@ -211,12 +212,12 @@ function draw(){
  }).join("");
  list.innerHTML=html||'<p class="empty">Con estos filtros no hay nada… todavía.</p>';
  count.textContent=total===1?"1 regalo":total+" regalos";
- clear.hidden=!(sel.e||spain.checked);
+ clear.hidden=!(sel.e||sel.a||spain.checked);
  try{localStorage.setItem("guia-filtros",JSON.stringify(sel))}catch(e){}
 }
 list.addEventListener("click",async e=>{const b=e.target.closest(".code");if(!b)return;const u=b.querySelector("u");try{await navigator.clipboard.writeText(b.dataset.code);u.textContent="¡Copiado!";}catch(err){u.textContent="Escríbelo al pagar";}setTimeout(()=>{u.textContent="Copiar"},2200);});
 document.querySelector(".filters").addEventListener("change",e=>{const el=e.target.closest("select");if(!el)return;sel[el.dataset.f]=el.value;el.classList.toggle("on",!!el.value);draw();});
-clear.addEventListener("click",()=>{sel.e="";spain.checked=false;drawChips();draw();});
+clear.addEventListener("click",()=>{sel.e=sel.a="";spain.checked=false;drawChips();draw();});
 spain.addEventListener("change",draw);
 drawChips();draw();
 }
