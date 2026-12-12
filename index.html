@@ -68,10 +68,15 @@ h1{font-weight:800;color:#F8EFEA;font-size:clamp(32px,8vw,52px);line-height:1.05
 
 
 <style>
-.filters{margin:28px 0 8px;display:flex;flex-direction:column;gap:12px;align-items:center}
-.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.chip{font:600 14px Poppins,sans-serif;min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--vino);background:var(--papel);color:var(--vino);cursor:pointer}
-.chip[aria-pressed=true]{background:var(--vino);color:var(--crema)}
+.filters{margin:24px 0 8px;display:flex;flex-direction:column;gap:10px}
+.fsel{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;max-width:360px;width:100%;margin:0 auto}
+.sel{display:flex;flex-direction:row;align-items:center;gap:10px}
+.sel select{flex:1;min-width:0}
+.sel span{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--rosa);padding-left:4px}
+.sel select{appearance:none;-webkit-appearance:none;width:100%;min-height:44px;padding:8px 30px 8px 14px;border-radius:999px;border:1.5px solid var(--vino);background:var(--papel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236A1426' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;font:600 16px Poppins,sans-serif;color:var(--vino);text-overflow:ellipsis;cursor:pointer}
+.sel select.on{background-color:var(--vino);color:var(--crema);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23F8EFEA' stroke-width='2'/%3E%3C/svg%3E")}
+.sel select:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+@media(max-width:520px){.fsel{grid-template-columns:minmax(0,1fr);gap:8px}.sel{flex-direction:row;align-items:center;gap:10px}.sel span{flex:none;width:86px;padding-left:0}.sel select{flex:1;min-width:0}}
 .chip:focus-visible,.btn:focus-visible,.toggle input:focus-visible+span{outline:3px solid var(--oro);outline-offset:2px}
 .toggle{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--choco);cursor:pointer;min-height:44px}
 .toggle input{position:absolute;opacity:0;width:1px;height:1px}
@@ -79,11 +84,16 @@ h1{font-weight:800;color:#F8EFEA;font-size:clamp(32px,8vw,52px);line-height:1.05
 .toggle span::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
 .toggle input:checked+span{background:var(--vino)}
 .toggle input:checked+span::after{transform:translateX(18px)}
-.count{font-size:14px;color:#7A5E5A;margin:0}
+.count{font-size:14px;color:#7A5E5A;margin:0;text-align:center}
+.fend{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:4px}
+.clear{font:600 14px Poppins,sans-serif;background:none;border:0;color:var(--vino);text-decoration:underline;min-height:44px;cursor:pointer}
+@media(min-width:700px){.fend{justify-content:center;gap:28px}}
 </style>
 <nav class="filters" aria-label="Filtrar regalos">
-<div class="chips" id="chips"></div>
-<label class="toggle"><input type="checkbox" id="spain"><span aria-hidden="true"></span>Solo hechos en España</label>
+<div class="fsel">
+<label class="sel"><span>Para quién</span><select data-f="e" id="f-e"></select></label>
+</div>
+<div class="fend"><label class="toggle"><input type="checkbox" id="spain"><span aria-hidden="true"></span>Solo hechos en España</label><button type="button" class="clear" id="clear" hidden>Quitar filtros</button></div>
 <p class="count" id="count" aria-live="polite"></p>
 </nav>
 
@@ -101,6 +111,7 @@ h1{font-weight:800;color:#F8EFEA;font-size:clamp(32px,8vw,52px);line-height:1.05
 .phrase{font-family:"Playfair Display",Georgia,serif;font-weight:500;color:var(--vino);font-size:17px;line-height:1.35;margin:0 0 14px}
 .btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:10px 18px;border-radius:999px;background:var(--vino);color:var(--crema);font:600 14px Poppins,sans-serif;text-decoration:none;white-space:nowrap}
 .btn:hover{background:var(--vino2)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}.btns .btn{padding-inline:14px}
 .code{display:inline-flex;align-items:center;gap:6px;margin:0 0 12px;padding:5px 12px;min-height:36px;border:1.5px dashed var(--oro);border-radius:999px;background:#F4F7FA;font:500 13px/1.3 Poppins,sans-serif;color:var(--choco);cursor:pointer;flex-wrap:wrap;text-align:left;column-gap:8px;row-gap:2px;border-radius:14px}
 .code b{font-weight:800;letter-spacing:.04em;color:var(--vino)}
 .code u{text-decoration:none;font-weight:600;color:var(--rosa)}
@@ -150,52 +161,62 @@ h1{font-weight:800;color:#F8EFEA;font-size:clamp(32px,8vw,52px);line-height:1.05
 
 <script>
 {
-const CATS=[
- {id:"lectoras",chip:"Para lectoras",title:"Para quien no suelta un libro",sub:"Esto es lo que yo regalaría a quien le encanta leer"},
- {id:"desconectar",chip:"Para desconectar",title:"Para quien necesita un respiro",sub:"Regalos para parar un rato, sin pantallas"},
- {id:"bebe",chip:"Para bebés",title:"Para el bebé que acaba de llegar",sub:"Regalos útiles de verdad para sus primeros 6 meses"}
+const SECTIONS=[
+ {id:"mujer",title:"Para ella",sub:"Para la que no suelta un libro, la que necesita un respiro y el amigo invisible"},
+ {id:"hombre",title:"Para él",sub:"Detalles con gracia que sí va a usar"},
+ {id:"bebe",title:"Para el bebé que acaba de llegar",sub:"Regalos útiles de verdad para su primer año"},
+ {id:"ninos",title:"Para los peques de la casa",sub:"Juguetes y libros para jugar juntos"}
 ];
+const FILTERS={e:[["bebe","Bebé"],["ninos","Niños"],["mujer","Mujer"],["hombre","Hombre"]]};
 const GIFTS=[
- {cat:"lectoras",img:"g1.webp",kicker:"Para llevarlo a todas partes",name:"La funda que también es bolso",phrase:"Nadie sabrá que lleva un libro dentro.",url:"https://www.covers4books.com",code:"OIHANA10",codeNote:"10 % de descuento",spain:true},
- {cat:"lectoras",img:"g2.jpg",kicker:"Para la que lee en digital",name:"Soporte con pasapáginas",phrase:"Leer bajo la manta, sin pasar frío.",url:"https://link.amazon/B08IyZKmG",spain:false},
- {cat:"lectoras",img:"g3.jpg",kicker:"El regalo más especial",name:"Todo el libro en una sola página",phrase:"Una historia entera, colgada en casa.",url:"https://minimae.com/collections/libros-completos-en-una-sola-pagina",spain:true},
- {cat:"lectoras",img:"g4.jpg",kicker:"Para su mesilla",name:"Un reloj que habla en libros",phrase:"Una frase de un libro para cada minuto.",url:"https://link.amazon/B0hcyJqjQ",spain:false},
- {cat:"lectoras",img:"g5.jpg",kicker:"Para las que prestan libros",name:"Un sello con su nombre",phrase:"Para que sus libros siempre vuelvan a casa.",url:"https://link.amazon/B04FKrIxd",spain:false},
- {cat:"desconectar",img:"g6.webp",kicker:"Para las tardes de manta",name:"Un libro de colorear navideño",phrase:"20 postales para viajar por el mundo sin salir del sofá.",url:"https://link.amazon/B0jbaXyF3",spain:false},
- {cat:"bebe",img:"b1.webp",kicker:"Para estimularle desde el primer día",name:"Tarjetas en blanco y negro",phrase:"Lo primero que distingue un bebé son los contrastes.",url:"https://link.amazon/B00KoFSXq",spain:false},
- {cat:"bebe",img:"b2.webp",kicker:"Para dormir tranquilos",name:"Un saquito para dormir",phrase:"Abrigado toda la noche, sin mantas que se muevan.",url:"https://link.amazon/B0acYHMVZ",spain:true},
- {cat:"bebe",img:"b4.webp",kicker:"Para el hospital y los primeros viajes",name:"Bolsa de viaje y neceser",phrase:"Primero, la maleta del hospital. Después, todas sus escapadas.",url:"https://tombarella.com/es/maletas-y-neceseres/",spain:true},
- {cat:"bebe",img:"b6.webp",kicker:"Para bebés y niños",name:"Una colchoneta de juego",phrase:"Para jugar en el suelo ahora y tumbarse a leer cuando crezca.",url:"https://tombarella.com/es/colchonetas/",spain:true},
- {cat:"bebe",img:"b3.webp",kicker:"El regalo que nadie hace",name:"Pañales",phrase:"Poco glamuroso, pero es lo que más se agradece.",url:"https://link.amazon/B05kYnJUq",spain:false},
- {cat:"bebe",img:"b5.webp",kicker:"Para su primera Navidad",name:"Una sesión de fotos navideña",phrase:"Su primera Navidad, guardada para siempre.",url:"",spain:false}
+ {e:["mujer"],o:["cumple"],a:["lectura"],img:"g1.webp",kicker:"Para llevarlo a todas partes",name:"La funda que también es bolso",phrase:"Nadie sabrá que lleva un libro dentro.",url:"https://www.covers4books.com",code:"OIHANA10",codeNote:"10 % de descuento",spain:true},
+ {e:["mujer","hombre"],o:["cumple"],a:["lectura","tecnologia"],img:"g2.jpg",kicker:"Para la que lee en digital",name:"Soporte con pasapáginas",phrase:"Leer bajo la manta, sin pasar frío.",url:"https://link.amazon/B08IyZKmG",spain:false},
+ {e:["mujer","hombre"],o:["cumple"],a:["lectura"],img:"g3.jpg",kicker:"El regalo más especial",name:"Todo el libro en una sola página",phrase:"Una historia entera, colgada en casa.",url:"https://minimae.com/collections/libros-completos-en-una-sola-pagina",spain:true},
+ {e:["mujer","hombre"],o:["cumple"],a:["lectura"],img:"g4.jpg",kicker:"Para su mesilla",name:"Un reloj que habla en libros",phrase:"Una frase de un libro para cada minuto.",url:"https://link.amazon/B0hcyJqjQ",spain:false},
+ {e:["mujer","hombre"],o:["amigo","cumple"],a:["lectura"],img:"g5.jpg",kicker:"Para las que prestan libros",name:"Un sello con su nombre",phrase:"Para que sus libros siempre vuelvan a casa.",url:"https://link.amazon/B04FKrIxd",spain:false},
+ {e:["mujer"],o:["amigo"],a:["manualidades"],img:"g6.webp",kicker:"Para las tardes de manta",name:"Un libro de colorear navideño",phrase:"20 postales para viajar por el mundo sin salir del sofá.",url:"https://link.amazon/B0jbaXyF3",spain:false},
+ {e:["bebe"],o:["nacimiento"],a:[],img:"b1.webp",kicker:"Para estimularle desde el primer día",name:"Tarjetas en blanco y negro",phrase:"Lo primero que distingue un bebé son los contrastes.",url:"https://link.amazon/B00KoFSXq",spain:false},
+ {e:["bebe"],o:["nacimiento"],a:[],img:"b2.webp",kicker:"Para dormir tranquilos",name:"Un saquito para dormir",phrase:"Abrigado toda la noche, sin mantas que se muevan.",url:"https://link.amazon/B0acYHMVZ",spain:true},
+ {e:["bebe"],o:["nacimiento"],a:["viajes"],img:"b4.webp",kicker:"Para el hospital y los primeros viajes",name:"Bolsa de viaje y neceser",phrase:"Primero, la maleta del hospital. Después, todas sus escapadas.",url:"https://tombarella.com/es/maletas-y-neceseres/",spain:true},
+ {e:["bebe","ninos"],o:["nacimiento","cumple"],a:[],img:"b6.webp",kicker:"Para bebés y niños",name:"Una colchoneta de juego",phrase:"Para jugar en el suelo ahora y tumbarse a leer cuando crezca.",url:"https://tombarella.com/es/colchonetas/",spain:true},
+ {e:["bebe"],o:["nacimiento","cumple"],a:[],img:"b7.webp",kicker:"De 0 a 1 año",name:"Alfombra de juego plegable",phrase:"Acolchada para gatear sin golpes y se guarda en un momento.",url:"https://link.amazon/B0fx8eJfM",spain:false},
+ {e:["ninos"],o:["cumple"],a:[],img:"n1.webp",kicker:"A partir de 3 años",name:"Una silla de paseo para sus muñecos",phrase:"Para que pasee a su muñeco como tú le paseas a él.",url:"https://link.amazon/B077DsZSC",spain:false},
+ {e:["ninos"],o:["cumple"],a:["manualidades"],img:"n2.webp",kicker:"De 3 a 7 años",name:"Una mesa de dibujo con proyector",phrase:"Proyecta el dibujo y solo tienen que repasarlo. Hay dos modelos.",url:"https://link.amazon/B0dlPvfdp",links:[{t:"Unicornio",u:"https://link.amazon/B0dlPvfdp"},{t:"Dinosaurio",u:"https://link.amazon/B0bIKsk08"}],spain:false},
+ {e:["ninos"],o:["cumple"],a:["airelibre"],img:"n3.webp",kicker:"Desde 2 años",name:"Un juego para salir a explorar",phrase:"Cartas para buscar hojas, caracoles y piedras en el parque.",url:"",spain:false},
+ {e:["ninos"],o:["cumple"],a:["lectura"],img:"n4.webp",kicker:"Desde 3 años",name:"Libros de busca y encuentra",phrase:"Para mirarlos juntos y encontrar cada detalle.",url:"https://link.amazon/B06lRxdOp",links:[{t:"Vehículos (3+)",u:"https://link.amazon/B06lRxdOp"},{t:"Bluey (4+)",u:"https://link.amazon/B025f87cs"}],spain:false},
+ {e:["mujer","hombre"],o:["amigo"],a:["tecnologia"],img:"a1.webp",kicker:"Para quien lleva los cascos a todas partes",name:"Una funda divertida para los AirPods",phrase:"Pequeña, útil y siempre saca una sonrisa.",url:"https://link.amazon/B0dt9yGEh",spain:false},
+ {e:["bebe"],o:["nacimiento"],a:[],img:"b3.webp",kicker:"El regalo que nadie hace",name:"Pañales",phrase:"Poco glamuroso, pero es lo que más se agradece.",url:"https://link.amazon/B05kYnJUq",spain:false},
+ {e:["bebe"],o:[],a:[],img:"b5.webp",kicker:"Para su primera Navidad",name:"Una sesión de fotos navideña",phrase:"Su primera Navidad, guardada para siempre.",url:"",spain:false}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const chips=document.getElementById("chips"),list=document.getElementById("list"),spain=document.getElementById("spain"),count=document.getElementById("count");
-let cur="todos";
-try{const s=localStorage.getItem("guia-cat");if(s&&(s==="todos"||CATS.some(c=>c.id===s)))cur=s;}catch(e){}
-const opts=[{id:"todos",chip:"Todos"},...CATS];
-function drawChips(){chips.innerHTML=opts.map(o=>`<button class="chip" type="button" data-id="${esc(o.id)}" aria-pressed="${o.id===cur}">${esc(o.chip)}</button>`).join("");}
+const list=document.getElementById("list"),spain=document.getElementById("spain"),count=document.getElementById("count"),clear=document.getElementById("clear");
+const sel={e:""};
+try{const v=JSON.parse(localStorage.getItem("guia-filtros")||"{}");for(const k in sel)if(FILTERS[k].some(f=>f[0]===v[k]))sel[k]=v[k];}catch(e){}
+function drawChips(){for(const k in FILTERS){const el=document.getElementById("f-"+k);el.innerHTML=[["","Todos"],...FILTERS[k]].map(([id,t])=>`<option value="${esc(id)}"${sel[k]===id?" selected":""}>${esc(t)}</option>`).join("");el.classList.toggle("on",!!sel[k]);}}
 function card(g,n){
- const btn=g.url?`<a class="btn" href="${esc(g.url)}" rel="noopener sponsored">Ver regalo →</a>`:`<span class="btn soon">Muy pronto</span>`;
+ const btn=g.links?`<span class="btns">${g.links.map(l=>`<a class="btn" href="${esc(l.u)}" rel="noopener sponsored">${esc(l.t)} →</a>`).join("")}</span>`:g.url?`<a class="btn" href="${esc(g.url)}" rel="noopener sponsored">Ver regalo →</a>`:`<span class="btn soon">Muy pronto</span>`;
  return `<article class="card">
  <div class="pic"><img src="${esc(g.img)}" alt="${esc(g.name)}" loading="lazy"></div>
  <div><p class="kicker">${esc(g.kicker)}</p><h3>${esc(g.name)}</h3><p class="phrase">${esc(g.phrase)}</p>${g.code?`<button class="code" type="button" data-code="${esc(g.code)}" aria-label="Copiar código ${esc(g.code)}, ${esc(g.codeNote||"")}"><span>10 % de descuento con</span> <span><b>${esc(g.code)}</b> · <u>Copiar</u></span></button><br>`:""}${btn}</div>
  ${g.spain?'<span class="seal">Hecho en España</span>':''}</article>`;
 }
 function draw(){
- let total=0;
- const html=CATS.filter(c=>cur==="todos"||c.id===cur).map(c=>{
-  const all=GIFTS.filter(g=>g.cat===c.id);
-  const shown=all.map((g,i)=>({g,n:i+1})).filter(x=>!spain.checked||x.g.spain);
-  total+=shown.length;
+ const ok=g=>(!sel.e||g.e.includes(sel.e))&&(!spain.checked||g.spain);
+ const used=new Set();let total=0;
+ const html=SECTIONS.filter(c=>!sel.e||c.id===sel.e).map(c=>{
+  const shown=GIFTS.filter(g=>!used.has(g)&&g.e.includes(c.id)&&ok(g));
+  shown.forEach(g=>used.add(g));total+=shown.length;
   if(!shown.length)return "";
-  return `<section class="cat" id="${esc(c.id)}"><h2>${esc(c.title)}</h2><p class="sub">${esc(c.sub)}</p><div class="grid">${shown.map(x=>card(x.g,x.n)).join("")}</div></section>`;
+  return `<section class="cat" id="${esc(c.id)}"><h2>${esc(c.title)}</h2><p class="sub">${esc(c.sub)}</p><div class="grid">${shown.map(g=>card(g)).join("")}</div></section>`;
  }).join("");
- list.innerHTML=html||'<p class="empty">Aquí no hay nada hecho en España… todavía.</p>';
+ list.innerHTML=html||'<p class="empty">Con estos filtros no hay nada… todavía.</p>';
  count.textContent=total===1?"1 regalo":total+" regalos";
+ clear.hidden=!(sel.e||spain.checked);
+ try{localStorage.setItem("guia-filtros",JSON.stringify(sel))}catch(e){}
 }
 list.addEventListener("click",async e=>{const b=e.target.closest(".code");if(!b)return;const u=b.querySelector("u");try{await navigator.clipboard.writeText(b.dataset.code);u.textContent="¡Copiado!";}catch(err){u.textContent="Escríbelo al pagar";}setTimeout(()=>{u.textContent="Copiar"},2200);});
-chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cur=b.dataset.id;try{localStorage.setItem("guia-cat",cur)}catch(err){}drawChips();draw();});
+document.querySelector(".filters").addEventListener("change",e=>{const el=e.target.closest("select");if(!el)return;sel[el.dataset.f]=el.value;el.classList.toggle("on",!!el.value);draw();});
+clear.addEventListener("click",()=>{sel.e="";spain.checked=false;drawChips();draw();});
 spain.addEventListener("change",draw);
 drawChips();draw();
 }
