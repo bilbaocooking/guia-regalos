@@ -93,6 +93,7 @@ h1{font-weight:800;color:#F8EFEA;font-size:clamp(32px,8vw,52px);line-height:1.05
 <div class="fsel">
 <label class="sel"><span>Para quién</span><select data-f="e" id="f-e"></select></label>
 <label class="sel"><span>Afición</span><select data-f="a" id="f-a"></select></label>
+<label class="sel"><span>Experiencias</span><select data-f="x" id="f-x"></select></label>
 </div>
 <div class="fend"><label class="toggle"><input type="checkbox" id="spain"><span aria-hidden="true"></span>Solo hechos en España</label><button type="button" class="clear" id="clear" hidden>Quitar filtros</button></div>
 <p class="count" id="count" aria-live="polite"></p>
@@ -168,10 +169,10 @@ h1{font-weight:800;color:#F8EFEA;font-size:clamp(32px,8vw,52px);line-height:1.05
 const SECTIONS=[
  {id:"mujer",title:"Para ella",sub:"Para la que no suelta un libro, la que necesita un respiro y el amigo invisible"},
  {id:"hombre",title:"Para él",sub:"Detalles con gracia que sí va a usar"},
- {id:"exp",a:"experiencias",title:"Experiencias en Bizkaia",sub:"Para regalar un plan en vez de una cosa"},{id:"foto",a:"fotografia",title:"Para los amantes de la fotografía",sub:"Para que sus fotos no se queden en el móvil"},{id:"tec",a:"tecnologia",title:"Para los amantes de la tecnología",sub:"Regalos que le hacen el día un poco más fácil"},{id:"bebe",title:"Para el bebé que acaba de llegar",sub:"Regalos útiles de verdad para sus dos primeros años"},
+ {id:"exp",x:1,title:"Experiencias en Bizkaia",sub:"Para regalar un plan en vez de una cosa"},{id:"foto",a:"fotografia",title:"Para los amantes de la fotografía",sub:"Para que sus fotos no se queden en el móvil"},{id:"tec",a:"tecnologia",title:"Para los amantes de la tecnología",sub:"Regalos que le hacen el día un poco más fácil"},{id:"bebe",title:"Para el bebé que acaba de llegar",sub:"Regalos útiles de verdad para sus dos primeros años"},
  {id:"ninos",title:"Para los peques de la casa",sub:"Juguetes y libros para jugar juntos"}
 ];
-const FILTERS={e:[["bebe","Bebé"],["ninos","Niño-niña"],["mujer","Mujer"],["hombre","Hombre"]],a:[["lectura","Lectoras"],["fotografia","Fotografía"],["tecnologia","Tecnología"],["experiencias","Experiencias en Bizkaia"]]};
+const FILTERS={e:[["bebe","Bebé"],["ninos","Niño-niña"],["mujer","Mujer"],["hombre","Hombre"]],a:[["lectura","Lectoras"],["fotografia","Fotografía"],["tecnologia","Tecnología"]],x:[["bizkaia","Bizkaia"]]};
 const GIFTS=[
  {e:["mujer"],o:["cumple"],a:["lectura"],img:"g1.webp",more:"Varios diseños",cta:"Elige su diseño",kicker:"Para llevarlo a todas partes",name:"La funda que también es bolso",phrase:"Nadie sabrá que lleva un libro dentro.",url:"https://www.covers4books.com",code:"OIHANA10",codeNote:"10 % de descuento",spain:true},
  {e:["mujer","hombre"],o:["cumple"],a:["lectura","tecnologia"],img:"g2.jpg",kicker:"Para la que lee en digital",name:"Soporte con pasapáginas",phrase:"Leer bajo la manta, sin pasar frío.",url:"https://link.amazon/B08IyZKmG",spain:false},
@@ -190,7 +191,7 @@ const GIFTS=[
  {e:["mujer"],o:[],a:[],img:"mj_tous.webp",kicker:"Un clásico que nunca falla",name:"Collar Tous Galaxy",phrase:"Plata y perla, con su caja y su certificado.",url:"https://amzn.to/4qhZPzM",spain:false},
  {e:["mujer","hombre"],o:[],a:["fotografia"],img:"f_album.webp",cta:"Elige su álbum",more:"Varios diseños",kicker:"Para guardar las fotos de verdad",name:"Álbum de fotos",phrase:"Para que las fotos salgan del móvil y se queden en casa.",url:"https://pepapaper.com/collections/albumes",spain:true},
  {e:["mujer","hombre"],o:[],a:["fotografia"],img:"f_camara.webp",kicker:"Para volver al carrete",name:"Cámara de carrete Kodak Ektar H35",phrase:"Medio formato: el doble de fotos por carrete y la emoción de revelarlas.",url:"https://link.amazon/B01erWshr",spain:false},
- {e:["mujer","hombre"],o:[],a:["experiencias","fotografia"],img:"f_revelado.webp",cta:"Ver cursos",kicker:"Una experiencia en Bilbao",name:"Curso de fotografía analógica",phrase:"Para aprender a disparar con carrete y ver sus fotos en un laboratorio de verdad.",url:"https://blackkamera.com/cursos-fotografia-bilbao/",spain:true},
+ {e:["mujer","hombre"],o:[],a:["fotografia"],loc:["bizkaia"],img:"f_revelado.webp",cta:"Ver cursos",kicker:"Una experiencia en Bilbao",name:"Curso de fotografía analógica",phrase:"Para aprender a disparar con carrete y ver sus fotos en un laboratorio de verdad.",url:"https://blackkamera.com/cursos-fotografia-bilbao/",spain:true},
  {e:["mujer","hombre"],o:[],a:["fotografia","tecnologia"],img:"f_impresora.webp",kicker:"Del móvil al papel en un minuto",name:"Impresora de fotos para el móvil",phrase:"Imprime desde el móvil fotos en papel de verdad.",url:"https://link.amazon/B044ruPeY",spain:false},
  {e:["mujer","hombre"],o:[],a:["fotografia"],img:"f_lamina.webp",kicker:"Para la pared de su casa",name:"Lámina de la Polaroid SX-70",phrase:"El dibujo técnico de una cámara mítica, listo para enmarcar.",url:"https://regalapormi.com/products/lamina-fotografia",spain:true},
  {e:["bebe"],o:["nacimiento"],a:[],img:"b1.webp",kicker:"Para estimularle desde el primer día",name:"Tarjetas en blanco y negro",phrase:"Lo primero que distingue un bebé son los contrastes.",url:"https://link.amazon/B00KoFSXq",spain:false},
@@ -224,13 +225,14 @@ const GIFTS=[
  {e:["ninos"],o:[],a:[],img:"kk_gabon.webp",kicker:"De 18 meses a 4 años",name:"Gabon!",phrase:"Un cuento de Navidad, también en euskera.",url:"https://amzn.to/47513aX",spain:false},
  {e:["mujer","hombre"],o:["amigo"],a:["tecnologia"],img:"a1.webp",more:"Varios diseños",cta:"Elige su diseño",kicker:"Para quien lleva los cascos a todas partes",name:"Una funda divertida para los AirPods",phrase:"Pequeña, útil y siempre saca una sonrisa.",url:"https://link.amazon/B0dt9yGEh",spain:false},
  {e:["bebe"],o:["nacimiento"],a:[],img:"b3.webp",kicker:"El regalo que nadie hace",name:"Pañales",phrase:"Poco glamuroso, pero es lo que más se agradece.",url:"https://link.amazon/B05kYnJUq",spain:false},
- {e:["bebe"],o:[],a:[],img:"b5.webp",kicker:"Para su primera Navidad",name:"Una sesión de fotos navideña",phrase:"Su primera Navidad, guardada para siempre.",url:"",spain:false}
+ {e:["bebe"],o:[],a:[],loc:["bizkaia"],img:"b5.webp",kicker:"Para su primera Navidad",name:"Una sesión de fotos navideña",phrase:"Su primera Navidad, guardada para siempre.",url:"",spain:false}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const list=document.getElementById("list"),spain=document.getElementById("spain"),count=document.getElementById("count"),clear=document.getElementById("clear");
-const sel={e:"",a:""};
+const sel={e:"",a:"",x:""};const ALL={e:"Todos",a:"Todas",x:"Todas"};
+const ATITLE={lectura:["Para las lectoras","Para la que no suelta un libro"]};
 try{const v=JSON.parse(localStorage.getItem("guia-filtros")||"{}");for(const k in sel)if(FILTERS[k].some(f=>f[0]===v[k]))sel[k]=v[k];}catch(e){}
-function drawChips(){for(const k in FILTERS){const el=document.getElementById("f-"+k);el.innerHTML=[["","Todos"],...FILTERS[k]].map(([id,t])=>`<option value="${esc(id)}"${sel[k]===id?" selected":""}>${esc(t)}</option>`).join("");el.classList.toggle("on",!!sel[k]);}}
+function drawChips(){for(const k in FILTERS){const el=document.getElementById("f-"+k);el.innerHTML=[["",ALL[k]],...FILTERS[k]].map(([id,t])=>`<option value="${esc(id)}"${sel[k]===id?" selected":""}>${esc(t)}</option>`).join("");el.classList.toggle("on",!!sel[k]);}}
 function card(g,n){
  const btn=g.links?`<span class="btns">${g.links.map(l=>`<a class="btn" href="${esc(l.u)}" rel="noopener sponsored">${esc(l.t)} →</a>`).join("")}</span>`:g.url?`<a class="btn" href="${esc(g.url)}" rel="noopener sponsored">${esc(g.cta||"Ver regalo")} →</a>`:`<span class="btn soon">Muy pronto</span>`;
  return `<article class="card">
@@ -239,11 +241,14 @@ function card(g,n){
  ${g.spain?'<span class="seal">Hecho en España</span>':''}</article>`;
 }
 function draw(){
- const ok=g=>(!sel.e||g.e.includes(sel.e))&&(!sel.a||g.a.includes(sel.a))&&(!spain.checked||g.spain);
+ const ok=g=>(!sel.e||g.e.includes(sel.e))&&(!sel.a||g.a.includes(sel.a))&&(!sel.x||(g.loc||[]).includes(sel.x))&&(!spain.checked||g.spain);
  let total=0;
- const home=new Map(),match=(c,g)=>c.a?g.a.includes(c.a):g.e.includes(c.id);
- for(const g of GIFTS){if(!ok(g))continue;const c=SECTIONS.find(c=>c.a&&match(c,g))||SECTIONS.find(c=>!c.a&&(!sel.e||c.id===sel.e)&&match(c,g));if(c)home.set(g,c.id);}
- const html=SECTIONS.map(c=>{
+ const home=new Map(),match=(c,g)=>c.x?!!(g.loc&&g.loc.length):c.a?g.a.includes(c.a):g.e.includes(c.id);
+ const special=c=>c.x||c.a;
+ let secs=SECTIONS;
+ if(sel.a||sel.x){const c=sel.x?SECTIONS.find(c=>c.x):(SECTIONS.find(c=>c.a===sel.a)||{id:"af",a:sel.a,title:(ATITLE[sel.a]||[])[0]||"Para los amantes de "+sel.a,sub:(ATITLE[sel.a]||[])[1]||""});secs=[c];for(const g of GIFTS)if(ok(g))home.set(g,c.id);}
+ else for(const g of GIFTS){if(!ok(g))continue;const c=SECTIONS.find(c=>special(c)&&match(c,g))||SECTIONS.find(c=>!special(c)&&(!sel.e||c.id===sel.e)&&match(c,g));if(c)home.set(g,c.id);}
+ const html=secs.map(c=>{
   const shown=GIFTS.filter(g=>home.get(g)===c.id);
   total+=shown.length;
   if(!shown.length)return "";
@@ -251,12 +256,12 @@ function draw(){
  }).join("");
  list.innerHTML=html||'<p class="empty">Con estos filtros no hay nada… todavía.</p>';
  count.textContent=total===1?"1 regalo":total+" regalos";
- clear.hidden=!(sel.e||sel.a||spain.checked);
+ clear.hidden=!(sel.e||sel.a||sel.x||spain.checked);
  try{localStorage.setItem("guia-filtros",JSON.stringify(sel))}catch(e){}
 }
 list.addEventListener("click",async e=>{const b=e.target.closest(".code");if(!b)return;const u=b.querySelector("u");try{await navigator.clipboard.writeText(b.dataset.code);u.textContent="¡Copiado!";}catch(err){u.textContent="Escríbelo al pagar";}setTimeout(()=>{u.textContent="Copiar"},2200);});
 document.querySelector(".filters").addEventListener("change",e=>{const el=e.target.closest("select");if(!el)return;sel[el.dataset.f]=el.value;el.classList.toggle("on",!!el.value);draw();});
-clear.addEventListener("click",()=>{sel.e=sel.a="";spain.checked=false;drawChips();draw();});
+clear.addEventListener("click",()=>{sel.e=sel.a=sel.x="";spain.checked=false;drawChips();draw();});
 spain.addEventListener("change",draw);
 drawChips();draw();
 }
