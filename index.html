@@ -168,10 +168,10 @@ h1{font-weight:800;color:#F8EFEA;font-size:clamp(32px,8vw,52px);line-height:1.05
 const SECTIONS=[
  {id:"mujer",title:"Para ella",sub:"Para la que no suelta un libro, la que necesita un respiro y el amigo invisible"},
  {id:"hombre",title:"Para él",sub:"Detalles con gracia que sí va a usar"},
- {id:"bebe",title:"Para el bebé que acaba de llegar",sub:"Regalos útiles de verdad para sus dos primeros años"},
+ {id:"foto",a:"fotografia",title:"Para los amantes de la fotografía",sub:"Para que sus fotos no se queden en el móvil"},{id:"tec",a:"tecnologia",title:"Tecnología que sí se usa",sub:"Cacharros útiles para el día a día"},{id:"bebe",title:"Para el bebé que acaba de llegar",sub:"Regalos útiles de verdad para sus dos primeros años"},
  {id:"ninos",title:"Para los peques de la casa",sub:"Juguetes y libros para jugar juntos"}
 ];
-const FILTERS={e:[["bebe","Bebé"],["ninos","Niño-niña"],["mujer","Mujer"],["hombre","Hombre"]],a:[["lectura","Lectoras"]]};
+const FILTERS={e:[["bebe","Bebé"],["ninos","Niño-niña"],["mujer","Mujer"],["hombre","Hombre"]],a:[["lectura","Lectoras"],["fotografia","Fotografía"],["tecnologia","Tecnología"]]};
 const GIFTS=[
  {e:["mujer"],o:["cumple"],a:["lectura"],img:"g1.webp",more:"Varios diseños",cta:"Elige su diseño",kicker:"Para llevarlo a todas partes",name:"La funda que también es bolso",phrase:"Nadie sabrá que lleva un libro dentro.",url:"https://www.covers4books.com",code:"OIHANA10",codeNote:"10 % de descuento",spain:true},
  {e:["mujer","hombre"],o:["cumple"],a:["lectura","tecnologia"],img:"g2.jpg",kicker:"Para la que lee en digital",name:"Soporte con pasapáginas",phrase:"Leer bajo la manta, sin pasar frío.",url:"https://link.amazon/B08IyZKmG",spain:false},
@@ -179,15 +179,19 @@ const GIFTS=[
  {e:["mujer","hombre"],o:["cumple"],a:["lectura"],img:"g4.jpg",kicker:"Para su mesilla",name:"Un reloj que habla en libros",phrase:"Una frase de un libro para cada minuto.",url:"https://link.amazon/B0hcyJqjQ",spain:false},
  {e:["mujer","hombre"],o:["amigo","cumple"],a:["lectura"],img:"g5.jpg",kicker:"Para las que prestan libros",name:"Un sello con su nombre",phrase:"Para que sus libros siempre vuelvan a casa.",url:"https://link.amazon/B04FKrIxd",spain:false},
  {e:["mujer"],o:["amigo"],a:["manualidades"],img:"g6.webp",kicker:"Para las tardes de manta",name:"Un libro de colorear navideño",phrase:"20 postales para viajar por el mundo sin salir del sofá.",url:"https://link.amazon/B0jbaXyF3",spain:false},
- {e:["mujer"],o:[],a:[],img:"mj_reloj.webp",kicker:"Para la que no para",name:"Reloj Xiaomi Redmi Watch 5 Active",phrase:"Pantalla grande, llamadas y batería para días.",url:"https://amzn.to/4s5O8O2",spain:false},
+ {e:["mujer","hombre"],o:[],a:["tecnologia"],img:"mj_reloj.webp",kicker:"Para la que no para",name:"Reloj Xiaomi Redmi Watch 5 Active",phrase:"Pantalla grande, llamadas y batería para días.",url:"https://amzn.to/4s5O8O2",spain:false},
  {e:["mujer"],o:[],a:[],img:"mj_trebol.webp",kicker:"Para darle suerte",name:"Colgante trébol de plata",phrase:"Un amuleto pequeño que puede llevar siempre encima.",url:"https://amzn.to/4s1JdxE",spain:false},
  {e:["mujer"],o:[],a:[],img:"mj_bombas.webp",kicker:"Para la que necesita un respiro",name:"Bombas de baño hechas a mano",phrase:"Veganas y listas para regalar en su caja.",url:"https://amzn.to/48Wbi0I",spain:false},
  {e:["mujer"],o:[],a:[],img:"mj_levis.webp",kicker:"Un básico que siempre acierta",name:"Camiseta Levi's",phrase:"Algodón, de la XXS a la 4XL.",url:"https://amzn.to/3MGVasE",spain:false},
  {e:["mujer"],o:[],a:[],img:"mj_hawkers.webp",kicker:"Para los días de sol",name:"Gafas de sol Hawkers",phrase:"Polarizadas, ligeras y con su funda.",url:"https://amzn.to/48Ka3mv",spain:false},
  {e:["mujer"],o:[],a:[],img:"mj_chaleco.webp",kicker:"Para la friolera",name:"Chaleco calefactable",phrase:"Tres niveles de calor y batería recargable.",url:"https://amzn.to/4oY4yFt",spain:false},
  {e:["mujer"],o:[],a:[],img:"mj_plancha.webp",kicker:"Para ganar tiempo por la mañana",name:"Plancha de pelo con aire",phrase:"Todo lo que necesita para el pelo en un solo aparato.",url:"https://amzn.to/4qflcBF",spain:false},
- {e:["mujer"],o:[],a:[],img:"mj_auriculares.webp",kicker:"Para la que vive con cascos",name:"Auriculares con cancelación de ruido",phrase:"Hasta 35 horas de batería y llamadas nítidas.",url:"https://amzn.to/48ZJc4R",spain:false},
+ {e:["mujer","hombre"],o:[],a:["tecnologia"],img:"mj_auriculares.webp",kicker:"Para la que vive con cascos",name:"Auriculares con cancelación de ruido",phrase:"Hasta 35 horas de batería y llamadas nítidas.",url:"https://amzn.to/48ZJc4R",spain:false},
  {e:["mujer"],o:[],a:[],img:"mj_tous.webp",kicker:"Un clásico que nunca falla",name:"Collar Tous Galaxy",phrase:"Plata y perla, con su caja y su certificado.",url:"https://amzn.to/4qhZPzM",spain:false},
+ {e:["mujer","hombre"],o:[],a:["fotografia"],img:"f_album.webp",cta:"Elige su álbum",more:"Varios diseños",kicker:"Para guardar las fotos de verdad",name:"Álbum de fotos de tela",phrase:"Para que las fotos salgan del móvil y se queden en casa.",url:"https://pepapaper.com/collections/albumes",spain:true},
+ {e:["mujer","hombre"],o:[],a:["fotografia"],img:"f_camara.webp",kicker:"Para volver al carrete",name:"Cámara de carrete Kodak Ektar H35",phrase:"Medio formato: el doble de fotos por carrete y la emoción de revelarlas.",url:"https://link.amazon/B01erWshr",spain:false},
+ {e:["mujer","hombre"],o:[],a:["fotografia","tecnologia"],img:"f_impresora.webp",kicker:"Del móvil al papel en un minuto",name:"Impresora de fotos para el móvil",phrase:"Imprime desde el móvil fotos en papel de verdad.",url:"",spain:false},
+ {e:["mujer","hombre"],o:[],a:["fotografia"],img:"f_lamina.webp",kicker:"Para la pared de su casa",name:"Lámina de la Polaroid SX-70",phrase:"El dibujo técnico de una cámara mítica, listo para enmarcar.",url:"https://minimae.com/products/icono-diseno-polaroid-sx-70",spain:true},
  {e:["bebe"],o:["nacimiento"],a:[],img:"b1.webp",kicker:"Para estimularle desde el primer día",name:"Tarjetas en blanco y negro",phrase:"Lo primero que distingue un bebé son los contrastes.",url:"https://link.amazon/B00KoFSXq",spain:false},
  {e:["bebe"],o:["nacimiento"],a:[],img:"b2.webp",more:"Varios estampados",cta:"Elige su estampado",kicker:"Para dormir tranquilos",name:"Un saquito para dormir",phrase:"Abrigado toda la noche, sin mantas que se muevan.",url:"https://link.amazon/B0acYHMVZ",spain:true},
  {e:["bebe"],o:["nacimiento"],a:["viajes"],img:"b4.webp",more:"Varios estampados",cta:"Elige su estampado",kicker:"Para el hospital y los primeros viajes",name:"Bolsa de viaje y neceser",phrase:"Primero, la maleta del hospital. Después, todas sus escapadas.",url:"https://tombarella.com/es/maletas-y-neceseres/",spain:true},
@@ -235,10 +239,12 @@ function card(g,n){
 }
 function draw(){
  const ok=g=>(!sel.e||g.e.includes(sel.e))&&(!sel.a||g.a.includes(sel.a))&&(!spain.checked||g.spain);
- const used=new Set();let total=0;
- const html=SECTIONS.filter(c=>!sel.e||c.id===sel.e).map(c=>{
-  const shown=GIFTS.filter(g=>!used.has(g)&&g.e.includes(c.id)&&ok(g));
-  shown.forEach(g=>used.add(g));total+=shown.length;
+ let total=0;
+ const home=new Map(),match=(c,g)=>c.a?g.a.includes(c.a):g.e.includes(c.id);
+ for(const g of GIFTS){if(!ok(g))continue;const c=SECTIONS.find(c=>c.a&&match(c,g))||SECTIONS.find(c=>!c.a&&(!sel.e||c.id===sel.e)&&match(c,g));if(c)home.set(g,c.id);}
+ const html=SECTIONS.map(c=>{
+  const shown=GIFTS.filter(g=>home.get(g)===c.id);
+  total+=shown.length;
   if(!shown.length)return "";
   return `<section class="cat" id="${esc(c.id)}"><h2>${esc(c.title)}</h2><p class="sub">${esc(c.sub)}</p><div class="grid">${shown.map(g=>card(g)).join("")}</div></section>`;
  }).join("");
